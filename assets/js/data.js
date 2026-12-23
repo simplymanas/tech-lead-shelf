@@ -1,4 +1,9 @@
 // All site content. Edit this file to add or change posts and news.
+// Links shown under @simplymanas: [label, url]
+const LINKS=[
+["GitHub","https://github.com/simplymanas"]
+];
+
 const SECTIONS=[
 ["ai","AI and ML","Agents, context and the engineering around the model."],
 ["arch","Architecture and scale","Data stores, service boundaries and failure at size."],

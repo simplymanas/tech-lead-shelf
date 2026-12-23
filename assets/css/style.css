@@ -19,7 +19,8 @@ button{cursor:pointer;min-height:44px;border:0;background:none;padding:0;font-we
 
 /* Header and shelf */
 .top{display:flex;gap:14px 24px;align-items:center;padding-block:18px;flex-wrap:wrap}
-.top b{font-weight:600}
+.top .me{font-weight:600;text-decoration:none}
+.top .me:hover{text-decoration:underline}
 #q{flex:1 1 180px;height:48px;border:0;border-radius:8px;background:var(--soft);padding:0 18px;font-size:17px}
 #q::placeholder{color:var(--dim)}
 .hero{text-align:center;padding-top:clamp(30px,5vw,64px)}
@@ -111,6 +112,9 @@ select{height:44px;border:0;background:#fff;font-weight:500;cursor:pointer;font-
 .about{text-align:center;padding-block:clamp(60px,9vw,130px) 50px;border-top:1px solid #111}
 .about h2{font-size:clamp(42px,9vw,130px);letter-spacing:-.055em;line-height:.95;margin:14px 0 26px}
 .about .big{font-size:clamp(19px,2vw,25px);line-height:1.4;max-width:30em;margin:auto;text-wrap:balance}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 32px;margin-top:34px;font-size:clamp(20px,2vw,26px);font-weight:500}
+.links a{display:inline-flex;align-items:center;min-height:48px;text-decoration-thickness:2px;text-decoration-color:var(--yellow)}
+.links a:hover{text-decoration-color:#111}
 .about small{display:block;font-size:15px;color:var(--dim);max-width:44em;margin:clamp(44px,6vw,80px) auto 8px}
 
 /* Summary popup and toast */

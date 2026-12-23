@@ -73,4 +73,5 @@ function news(){$("nf").innerHTML=["All","AI","Security","Developer","Industry"]
   $("list").innerHTML=NEWS.filter(n=>ntopic==="All"?!n.hot:n.topic===ntopic).map(n=>`<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}</a><small>${n.src}, ${n.date}</small></li>`).join("");$("list").scrollLeft=0}
 $("nf").onclick=e=>{const b=e.target.closest("button");if(b){ntopic=b.textContent;news();[...$("nf").children].find(x=>x.textContent===ntopic).focus()}};
 
+$("links").innerHTML=LINKS.map(([l,u])=>`<a href="${u}" target="_blank" rel="me noopener">${l}</a>`).join("");
 draw();lead();news();pause(paused);
