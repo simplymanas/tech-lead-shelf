@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The tech lead's shelf</title>
+<meta name="description" content="30 must-read engineering posts for SDE-3s, tech leads and SDMs, with summaries, reading progress and tech news. Curated by @simplymanas.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="wrap top"><b>@simplymanas</b><input id="q" type="search" placeholder="Search posts" aria-label="Search posts"><a href="#about">About</a><button class="solid" id="pick">Pick one for me</button></div>
+<header class="wrap hero">
+  <p class="count"><span id="done">0</span> of <span id="total">30</span> read</p>
+  <h1>The tech lead's shelf</h1>
+  <p>The engineering posts most worth your time, from the teams who lived them.</p>
+</header>
+<div class="wrap"><div class="shelf" id="shelf"></div><p class="cap" id="cap" aria-hidden="true">Pick a book to read its summary</p></div>
+
+<nav class="bar" aria-label="Filter posts"><div class="wrap">
+  <div class="tabs" id="topic" role="group" aria-label="Section"></div>
+  <div class="sel"><select id="role" aria-label="Role"></select><select id="status" aria-label="Status"></select></div>
+</div></nav>
+
+<div class="wrap layout">
+  <main id="main"></main>
+  <aside class="news" id="news" aria-label="Latest tech news">
+    <div class="leadnews"><header><span class="live"><span class="dot"></span>Breaking</span><span id="npos"></span></header>
+      <div id="story" aria-live="off"></div>
+      <nav aria-label="Breaking stories"><button class="txt" id="nprev">Back</button><button class="txt" id="nnext">Next</button><button class="txt" id="npause" aria-pressed="false">Pause</button></nav></div>
+    <h2>Latest tech news</h2><p class="snap">23 December 2026, with picks from <a href="https://www.techmeme.com/" target="_blank" rel="noopener">Techmeme</a></p>
+    <div class="nf" id="nf" role="group" aria-label="News topic"></div>
+    <ul class="list" id="list" aria-label="News stories"></ul>
+  </aside>
+</div>
+
+<footer class="wrap" id="about"><div class="about">
+  <p>Curated by</p><h2>@simplymanas</h2>
+  <p class="big">For engineers who own systems and the people who lead them. A post earns its place by explaining a decision you can learn from, whatever stack you use.</p>
+  <small>Summaries are written by AI, so read the original before you act on one. Your read and saved marks stay in this browser only.</small>
+  <button class="txt" id="reset">Clear my marks</button>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dtop"><div><span class="dot"></span><span id="dm"></span><button class="txt" id="dx">Close</button></div><h2 id="dt"></h2></div><div class="dbody" id="db" tabindex="0"></div>
+<div class="dfoot"><a class="solid" id="da" target="_blank" rel="noopener">Read original</a><button class="mark" id="dr"><span class="tick"></span><span></span></button><button class="txt" id="dc">Copy</button><span class="step"><button class="txt" id="dp">Previous</button><button class="txt" id="dn">Next</button></span></div></dialog>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
