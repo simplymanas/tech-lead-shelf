@@ -1,0 +1,32 @@
+name: Refresh news
+
+# Rebuilds the news panel from Techmeme and The Hacker News, and commits it if it changed.
+# GitHub Pages then republishes the site. See tools/refresh-news.mjs.
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-news
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tools/refresh-news.mjs
+      - name: Commit the news if it changed
+        run: |
+          if git diff --quiet; then echo "Nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Refresh news"
+          git push

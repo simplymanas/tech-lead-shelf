@@ -1,0 +1,234 @@
+{
+ "updated": "2027-01-01T12:38:45.436Z",
+ "sources": [
+  "Techmeme",
+  "The Hacker News"
+ ],
+ "news": [
+  {
+   "hot": 1,
+   "topic": "Security",
+   "date": "1 Jan",
+   "src": "The Hacker News",
+   "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+   "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+   "gist": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI)…"
+  },
+  {
+   "hot": 1,
+   "topic": "AI",
+   "date": "1 Jan",
+   "src": "Associated Press via Techmeme",
+   "title": "A draft for China's new AI law says \"critical AI\", or systems that serve a foundational role across multiple industries, will be controlled…",
+   "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
+   "gist": "China released a draft proposal Friday for a new comprehensive law addressing the use of artificial intelligence …"
+  },
+  {
+   "hot": 1,
+   "topic": "Security",
+   "date": "1 Jan",
+   "src": "The Hacker News",
+   "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+   "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+   "gist": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it…"
+  },
+  {
+   "hot": 1,
+   "topic": "Industry",
+   "date": "1 Jan",
+   "src": "Financial Times via Techmeme",
+   "title": "Dating apps turn to group events as growth slows across the industry after its pandemic-era peak; Bumble hosted ~100 events in 15 US cities…",
+   "url": "https://www.ft.com/content/b6a70e80-7f39-4a6f-84c4-db2ce6c8425c",
+   "gist": "Tinder, Bumble and Feeld are bringing singles together at gigs and socials rather than arranging one-on-one meets"
+  },
+  {
+   "hot": 1,
+   "topic": "AI",
+   "date": "1 Jan",
+   "src": "New York Times via Techmeme",
+   "title": "Many longtime skeptics now say AI can create new ideas, like \"tensor geometry\", which OpenAI's agents used to solve the Riemann hypothesis…",
+   "url": "https://www.nytimes.com/2026/12/31/science/ai-new-ideas-revisited.html?unlocked_article_code=1.cFE.sxWO.6w4GGQEpfD34&smid=url-share",
+   "gist": "This fall, researchers inside OpenAI changed the way they explored some of the biggest questions in math and computer science."
+  },
+  {
+   "hot": 1,
+   "topic": "AI",
+   "date": "1 Jan",
+   "src": "Associated Press via Techmeme",
+   "title": "Trump signs a bill banning imports, production, and sales of cars and automotive tech like AI tied to China, Russia, Iran, or North Korea…",
+   "url": "https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d",
+   "gist": "President Donald Trump has signed a bill that will ban Chinese vehicles from the United States for at least 15 years …"
+  },
+  {
+   "hot": 0,
+   "topic": "Security",
+   "date": "1 Jan",
+   "src": "The Hacker News",
+   "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+   "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+   "gist": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration…"
+  },
+  {
+   "hot": 0,
+   "topic": "Security",
+   "date": "1 Jan",
+   "src": "The Hacker News",
+   "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+   "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+   "gist": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious…"
+  },
+  {
+   "hot": 0,
+   "topic": "Security",
+   "date": "1 Jan",
+   "src": "The Hacker News",
+   "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+   "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+   "gist": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized…"
+  },
+  {
+   "hot": 0,
+   "topic": "AI",
+   "date": "1 Jan",
+   "src": "LessWrong via Techmeme",
+   "title": "Analysis: asked to add telemetry to a fictional coding app to curb distillation, Opus 5.6 built user tracking in all 25 runs, Opus 5.5 in…",
+   "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+   "gist": "In a fictional setup, we asked Opus 5, Opus 5.5 and Opus 5.6 to add user information collection in a coding scaffold to help combat distillation."
+  },
+  {
+   "hot": 0,
+   "topic": "Security",
+   "date": "1 Jan",
+   "src": "The Hacker News",
+   "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+   "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+   "gist": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA…"
+  },
+  {
+   "hot": 0,
+   "topic": "Industry",
+   "date": "1 Jan",
+   "src": "Bloomberg Law via Techmeme",
+   "title": "Meta agrees to pay Texas $150M over eight years to settle claims tied to the Cambridge Analytica privacy scandal, with the first annual…",
+   "url": "https://news.bloomberglaw.com/tech-and-telecom-law/meta-texas-reach-150-million-deal-in-cambridge-analytica-saga",
+   "gist": "Meta Platforms Inc. has agreed to pay the state of Texas $150 million to resolve claims over the Cambridge Analytica privacy scandal …"
+  },
+  {
+   "hot": 0,
+   "topic": "AI",
+   "date": "1 Jan",
+   "src": "@anthropicai via Techmeme",
+   "title": "Anthropic's Rahul Patil apologizes for \"two privacy incidents\" and lists privacy measures, including audits of vendors and Anthropic's data…",
+   "url": "https://www.techmeme.com/261231/p27#a261231p27",
+   "gist": "Hi, I am Rahul Patil and I lead engineering here at Anthropic. I've been going deep with the team on all the questions around user privacy and our anti-fraud systems the…"
+  },
+  {
+   "hot": 0,
+   "topic": "Industry",
+   "date": "1 Jan",
+   "src": "Symbolic Software via Techmeme",
+   "title": "Analysis: WhatsApp for Mac can compile a history of a user's relationships with others without reading messages; one analytics record has…",
+   "url": "https://symbolic.software/blog/2026-12-30-whatsapp/",
+   "gist": "We reverse engineered WhatsApp for Mac (27.1.19) and found that it can compile a detailed history of your relationship with another person without reading a single…"
+  },
+  {
+   "hot": 0,
+   "topic": "Security",
+   "date": "1 Jan",
+   "src": "The Hacker News",
+   "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+   "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+   "gist": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks…"
+  },
+  {
+   "hot": 0,
+   "topic": "AI",
+   "date": "1 Jan",
+   "src": "Semafor via Techmeme",
+   "title": "DNI Jay Clayton says the signatories of the White House's AI accord have hired independent firms and designated internal assurance teams to…",
+   "url": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord",
+   "gist": "OpenAI, Anthropic, Meta, and other major tech companies have tapped independent firms to monitor their AI safety as part …"
+  },
+  {
+   "hot": 0,
+   "topic": "AI",
+   "date": "1 Jan",
+   "src": "Bloomberg via Techmeme",
+   "title": "How Google Labs, the experimental unit behind Gemini Notebook, Flow, and household AI agent CC, uses small teams and quick pivots to seek…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-labs-team-tries-to-turn-gemini-into-hit-ai-products?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5ODYwMzkxNiwiZXhwIjoxNzk5MjA4NzE2LCJhcnRpY2xlSWQiOiJUUTk5Qk5UOTZPU0gwMCIsImJjb25uZWN0SWQiOiIwNEFGQkMxQkYyMTA0NUVEODg3MzQxQkQwQzIyNzRBMCJ9.s3AusnrytU9BcC_AMErN0dhde1NtAYwgB5TYiaJBJj0",
+   "gist": "Simon Tokumine, a senior product executive at Google, used to send himself emails late at night with reminders and rambling thoughts."
+  },
+  {
+   "hot": 0,
+   "topic": "Industry",
+   "date": "1 Jan",
+   "src": "Forbes via Techmeme",
+   "title": "Tesla shows videos of Optimus Gen 3 humanoid robots playing soccer, moving a sofa, and sorting groceries, and says they ran autonomously…",
+   "url": "https://www.forbes.com/sites/johnkoetsier/2026/12/31/tesla-finally-shows-optimus-gen-3-soccer-sofas-and-sorting-groceries/",
+   "gist": "Tesla finally showed the world Optimus Gen 3 today, and the first thing its new humanoid robot did was play soccer."
+  },
+  {
+   "hot": 0,
+   "topic": "AI",
+   "date": "1 Jan",
+   "src": "Artificial Analysis via Techmeme",
+   "title": "Artificial Analysis says Grok 5 ranks fourth on its Intelligence Index, behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra, and just…",
+   "url": "https://artificialanalysis.ai/articles/grok-5",
+   "gist": "Grok 5 moves up 25 points on the Intelligence Index from Grok 4.7, with strong performance on agentic knowledge work, coding, and scientific reasoning"
+  },
+  {
+   "hot": 0,
+   "topic": "AI",
+   "date": "1 Jan",
+   "src": "9to5Mac via Techmeme",
+   "title": "Grok 5 beta is available for Ultra subscribers and invited testers, priced at $2 per 1M input and $6 per 1M output tokens, with a 50%…",
+   "url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/",
+   "gist": "SpaceX has launched the Grok 5 beta for Ultra subscribers and invited testers. The company says its new AI model delivers the first reply in Grok Bot about 60% faster."
+  },
+  {
+   "hot": 0,
+   "topic": "AI",
+   "date": "1 Jan",
+   "src": "SpaceX Super Intelligence via Techmeme",
+   "title": "SpaceXSI launches Grok 5 beta for coding, engineering, and knowledge work, claiming it beats all public models on some Tesla and SpaceX…",
+   "url": "https://spacexsi.com/news/grok-5",
+   "gist": "We're launching Grok 5 in beta, our new frontier model for coding, engineering, and knowledge work."
+  },
+  {
+   "hot": 0,
+   "topic": "Industry",
+   "date": "1 Jan",
+   "src": "Bloomberg via Techmeme",
+   "title": "The FCC authorizes Nvidia-backed Starcloud to deploy up to 88K satellites for orbital data centers, after approving up to 1M satellites for…",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers",
+   "gist": "The US Federal Communications Commission issued its second approval for an orbital data center network, authorizing a plan …"
+  },
+  {
+   "hot": 0,
+   "topic": "Security",
+   "date": "31 Dec",
+   "src": "The Hacker News",
+   "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+   "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+   "gist": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central…"
+  },
+  {
+   "hot": 0,
+   "topic": "Developer",
+   "date": "31 Dec",
+   "src": "The Hacker News",
+   "title": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+   "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+   "gist": "GitHub on Wednesday disclosed that it took immediate action to address a potential security issue that could have allowed a threat actor to compromise some Actions…"
+  },
+  {
+   "hot": 0,
+   "topic": "Security",
+   "date": "31 Dec",
+   "src": "The Hacker News",
+   "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+   "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+   "gist": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth…"
+  }
+ ]
+}

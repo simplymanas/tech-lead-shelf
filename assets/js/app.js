@@ -4,7 +4,12 @@ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{retur
 const saved=load(),read=new Set(saved.read),keep=new Set(saved.keep);
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({read:[...read],keep:[...keep]}))}catch{}};
 let f={q:"",role:"all",status:"all",topic:"all"},open=null,ntopic="All",ni=0,paused=matchMedia("(prefers-reduced-motion:reduce)").matches,tt;
-const HOT=NEWS.filter(n=>n.hot);
+// News comes from assets/js/news.js, rebuilt every few hours by tools/refresh-news.mjs. "Get latest" fetches
+// the newest copy of it, plus the Hacker News front page, live. Everything from a feed is escaped.
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const href=u=>/^https:\/\//i.test(u||"")?esc(u):"#";
+let NEWSDATA=window.NEWS_DATA||{updated:null,news:[]},NEWS=NEWSDATA.news,HOT=NEWS.filter(n=>n.hot),HN=[];
+const stamp=iso=>new Date(iso).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 
 const seg=(id,opts)=>{$(id).innerHTML=opts.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join("");$(id).onclick=e=>{const b=e.target.closest("button");if(b){f[id]=b.dataset.v;draw()}}};
 const pickList=(id,opts)=>{$(id).innerHTML=opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");$(id).onchange=e=>{f[id]=e.target.value;draw()}};
@@ -64,13 +69,21 @@ $("dc").onclick=()=>navigator.clipboard.writeText(`${open.title} (${open.co})\n\
 addEventListener("keydown",e=>{if(open&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)}else if(e.key==="/"&&e.target!==$("q")){e.preventDefault();$("q").focus()}});
 $("reset").onclick=()=>{const r=[...read],k=[...keep];if(!r.length&&!k.length)return toast("Nothing to clear yet");read.clear();keep.clear();store();draw();toast("Marks cleared",()=>{r.forEach(x=>read.add(x));k.forEach(x=>keep.add(x));store();draw()})};
 
-function lead(){const n=HOT[ni];$("npos").textContent=`${ni+1} of ${HOT.length}`;$("story").innerHTML=`<a href="${n.url}" target="_blank" rel="noopener">${n.title}</a><p>${n.gist}</p><p>${n.src}, ${n.date}</p>`}
-const go=d=>{ni=(ni+d+HOT.length)%HOT.length;lead()};
+function lead(){const n=HOT[ni];if(!n){$("npos").textContent="";$("story").innerHTML="<p>No breaking stories right now.</p>";return}$("npos").textContent=`${ni+1} of ${HOT.length}`;$("story").innerHTML=`<a href="${href(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>${n.gist?`<p>${esc(n.gist)}</p>`:""}<p>${esc(n.src)}, ${esc(n.date)}</p>`}
+const go=d=>{if(HOT.length){ni=(ni+d+HOT.length)%HOT.length;lead()}};
 const pause=v=>{paused=v;$("npause").textContent=v?"Play":"Pause";$("npause").setAttribute("aria-pressed",v)};
 $("nprev").onclick=()=>{pause(true);go(-1)};$("nnext").onclick=()=>{pause(true);go(1)};$("npause").onclick=()=>pause(!paused);
 setInterval(()=>{if(!paused&&!open&&!document.hidden&&!document.querySelector(".leadnews:hover,.leadnews:focus-within"))go(1)},7000);
-function news(){$("nf").innerHTML=["All","AI","Security","Developer","Industry"].map(t=>`<button aria-pressed="${t===ntopic}">${t}</button>`).join("");
-  $("list").innerHTML=NEWS.filter(n=>ntopic==="All"?!n.hot:n.topic===ntopic).map(n=>`<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}</a><small>${n.src}, ${n.date}</small></li>`).join("");$("list").scrollLeft=0}
+function news(){$("nf").innerHTML=["All","AI","Security","Developer","Industry",...(HN.length?["Hacker News"]:[])].map(t=>`<button aria-pressed="${t===ntopic}">${t}</button>`).join("");
+  const l=ntopic==="Hacker News"?HN:NEWS.filter(n=>ntopic==="All"?!n.hot:n.topic===ntopic);
+  $("list").innerHTML=l.map(n=>`<li><a href="${href(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><small>${esc(n.src)}, ${esc(n.date)}</small></li>`).join("")||"<li><small>Nothing in this topic right now.</small></li>";$("list").scrollLeft=0;
+  $("nwhen").textContent=NEWSDATA.updated?`Updated ${stamp(NEWSDATA.updated)}, from Techmeme and The Hacker News`:"News could not be loaded."}
+async function latest(){const b=$("nget");b.disabled=true;b.textContent="Checking…";let fresh=false,hn=false;
+  try{const r=await fetch("assets/news.json?t="+Date.now(),{cache:"no-store"});if(r.ok){const d=await r.json();if(d.updated&&(!NEWSDATA.updated||d.updated>NEWSDATA.updated)){NEWSDATA=d;NEWS=d.news;HOT=NEWS.filter(n=>n.hot);ni=0;fresh=true}}}catch{}
+  try{const r=await fetch("https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=15");if(r.ok){HN=(await r.json()).hits.map(h=>({title:h.title,url:h.url||`https://news.ycombinator.com/item?id=${h.objectID}`,src:`Hacker News, ${h.points} points`,date:new Date(h.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}));hn=HN.length>0}}catch{}
+  if(hn&&!fresh)ntopic="Hacker News";lead();news();b.disabled=false;b.textContent="Get latest";
+  toast(fresh&&hn?"News updated, and the Hacker News front page added":fresh?"News updated":hn?"Hacker News front page added, live. The rest is already the latest.":"Couldn’t reach the news sources. Showing the last update.")}
+$("nget").onclick=latest;
 $("nf").onclick=e=>{const b=e.target.closest("button");if(b){ntopic=b.textContent;news();[...$("nf").children].find(x=>x.textContent===ntopic).focus()}};
 
 $("links").innerHTML=LINKS.map(([l,u])=>`<a href="${u}" target="_blank" rel="me noopener">${l}</a>`).join("");
