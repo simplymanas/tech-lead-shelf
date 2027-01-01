@@ -1,0 +1,79 @@
+// Rebuilds the news panel from Techmeme and The Hacker News.
+// Writes assets/js/news.js (loaded by the page) and assets/news.json (fetched by "Get latest").
+// Run: node tools/refresh-news.mjs   (Node 20+, no dependencies)
+import { writeFileSync } from "node:fs";
+
+const FEEDS = {
+  techmeme: "https://www.techmeme.com/feed.xml",
+  thn: "https://feeds.feedburner.com/TheHackersNews"
+};
+const TOPICS = [
+  ["Security", /\b(hack|hacked|hackers?|breach|vulnerab|CVE-|zero-day|ransomware|malware|exploit|phishing|cyber|attack|spyware|backdoor|stolen credentials)/i],
+  ["AI", /\b(AI|A\.I\.|LLMs?|GPT|OpenAI|Anthropic|Claude|Opus|Sonnet|Gemini|DeepMind|Mistral|Grok|xAI|DeepSeek|Qwen|Llama|chatbots?|agentic|frontier models?|Copilot|machine learning)\b/i],
+  ["Developer", /\b(GitHub|GitLab|open[- ]source|developers?|programming|Rust|Python|JavaScript|TypeScript|Linux|kernel|npm|PyPI|API|compiler|Kubernetes|package)\b/i]
+];
+const topicOf = (text, fallback) => (TOPICS.find(([, re]) => re.test(text)) || [fallback])[0];
+
+const decode = (s) => s
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+  .replace(/&(#\d+|#x[\da-f]+|amp|lt|gt|quot|apos|nbsp|mdash|ndash|hellip|ldquo|rdquo|lsquo|rsquo);/gi, (m, e) => {
+    const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", hellip: "…", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’" };
+    if (e[0] === "#") return String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
+    return named[e.toLowerCase()] ?? m;
+  });
+const text = (html) => decode(html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const tag = (item, name) => { const m = item.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, "i")); return m ? m[1] : ""; };
+const items = (xml) => [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+const clip = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)).replace(/[,;:]$/, "") + "…");
+const day = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+const safeUrl = (u) => (/^https:\/\//i.test(u) ? u : null);
+
+async function get(url) {
+  const res = await fetch(url, { headers: { "User-Agent": "tech-lead-shelf news refresh (+https://simplymanas.github.io/tech-lead-shelf/)" } });
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.text();
+}
+
+function techmeme(xml) {
+  return items(xml).map((it) => {
+    const full = text(tag(it, "title"));
+    const m = full.match(/^(.*)\s\(([^()]*)\)$/);                      // "Headline (Author/Source)"
+    const title = m ? m[1] : full;
+    const by = m ? m[2].split("/").pop().trim() : "Techmeme";
+    const desc = decode(tag(it, "description"));
+    const url = safeUrl((desc.match(/<A HREF="([^"]+)"/i) || [])[1] || "") || safeUrl(decode(tag(it, "link")));
+    // The summary is the longest piece between the dashes; the others are bylines or share counts.
+    const gist = desc.replace(/<\/P>[\s\S]*$/i, "").split(/&mdash;|—/).slice(1).map(text).sort((a, b) => b.length - a.length)[0] || "";
+    return { title: clip(title, 140), url, src: `${by} via Techmeme`, when: tag(it, "pubDate"), gist: gist.length < 30 ? "" : clip(gist, 170), topic: topicOf(title, "Industry") };
+  });
+}
+
+function thn(xml) {
+  return items(xml).map((it) => {
+    const title = text(tag(it, "title"));
+    const gist = text(tag(it, "description"));
+    const topic = /\b(npm|PyPI|GitHub|package|Linux kernel|open[- ]source|developers?)\b/i.test(title) ? "Developer" : "Security";
+    return { title: clip(title, 140), url: safeUrl(decode(tag(it, "link"))), src: "The Hacker News", when: tag(it, "pubDate"), gist: clip(gist, 170), topic };
+  });
+}
+
+const [tm, hn] = await Promise.all([get(FEEDS.techmeme).then(techmeme), get(FEEDS.thn).then(thn)]);
+const pick = (list, n) => list.filter((x) => x.url && x.title).slice(0, n);
+const top = pick(tm, 15), sec = pick(hn, 10);
+if (top.length < 5) throw new Error(`Only ${top.length} Techmeme stories; keeping the old news`);
+
+// Breaking: Techmeme's top four and the latest two security news stories (not roundups, webinars or
+// opinion pieces). The rest fill the topic list.
+const notNews = /^(ThreatsDay|Weekly Recap|\[?Webinar)|: (Why|How)\b|\b(Guide|Webinar)\b/i;
+const hot = new Set([...top.slice(0, 4), ...sec.filter((n) => !notNews.test(n.title)).slice(0, 2)]);
+const seen = new Set();
+const news = [...top, ...sec]
+  .filter((n) => !seen.has(n.url) && seen.add(n.url))
+  .map((n) => ({ hot: hot.has(n) ? 1 : 0, topic: n.topic, date: day(n.when), src: n.src, title: n.title, url: n.url, gist: n.gist, t: Date.parse(n.when) || 0 }))
+  .sort((a, b) => b.hot - a.hot || b.t - a.t)
+  .map(({ t, ...n }) => n);
+
+const data = { updated: new Date().toISOString(), sources: ["Techmeme", "The Hacker News"], news };
+writeFileSync("assets/news.json", JSON.stringify(data, null, 1) + "\n");
+writeFileSync("assets/js/news.js", "// Generated by tools/refresh-news.mjs. Do not edit by hand.\nwindow.NEWS_DATA = " + JSON.stringify(data, null, 1) + ";\n");
+console.log(`news: ${news.length} stories (${news.filter((n) => n.hot).length} breaking), updated ${data.updated}`);

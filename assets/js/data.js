@@ -1,6 +1,7 @@
 // All site content. Edit this file to add or change posts and news.
 // Links shown under @simplymanas: [label, url]
 const LINKS=[
+["Website","https://simplymanas.github.io/simplymanas/"],
 ["GitHub","https://github.com/simplymanas"]
 ];
 
@@ -110,35 +111,4 @@ const POSTS=[
 ["Pair how work feels with what the systems record.","Uber, for example, tracks weekly focus time per engineer.","Choose measures from the problem you want to solve."],"Which decision would change if this metric moved?"]
 ].map(([id,sec,co,year,title,url,roles,why,gist,take,ask])=>({id,sec,co,year,title,url,roles,why,gist,take,ask,start:["agents","idem","monolith","ruleof2","cf18","archetypes"].includes(id)}));
 
-// breaking flag, topic, date, source, headline, url, gist
-const NEWS=[
-[1,"Industry","23 Dec","Reuters","China weighs wider rare earth curbs over US chip bill","https://www.reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/","An outright export ban is among the options. Limits could also reach foreign chipmaking tools that use Chinese rare earths.",1],
-[1,"Security","22 Dec","The Register","Ivanti pulls its cloud ITSM platform offline","https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108","Attackers used stolen integration credentials to search customers' Microsoft environments. Customers are told to rotate credentials.",1],
-[0,"Security","23 Dec","Axios","Security leaders plan for a fast encryption switch","https://www.axios.com/2026/12/23/ai-encryption-survival-clock","Sources say AI advances could leave under six months to move off today's encryption.",1],
-[0,"Industry","23 Dec","The New York Times","Nvidia gave SpaceX outsized chip discounts","https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html","Sources say they exceeded those for all other customers combined.",1],
-[0,"Industry","23 Dec","CNBC","Nvidia's 2026 investments pass $70 billion","https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html","Dealroom counts 148 funding rounds this year, up from 97 in 2025.",1],
-[0,"AI","22 Dec","OpenAI","OpenAI requires safety cases for research jobs","https://openai.com/index/openai-safety-cases-update","Every research job that involves inference now needs an approved case before it runs.",1],
-[0,"AI","22 Dec","METR","METR reviews Anthropic's control over internal models","https://metr.org/blog/2026-12-22-anthropic-control-assessment/","It concludes the models could plausibly have sabotaged oversight undetected, if motivated to.",1],
-[0,"AI","December","Financial Times","McKinsey moves to curb wasteful AI use","https://www.ft.com/content/0698c2d4-97f8-4730-b086-435755c6535b","Its usage rose about thirtyfold between January and September.",1],
-[0,"AI","December","Epoch AI","Laptop-size open models trail the frontier by 11 months","https://epoch.ai/data-insights/laptop-open-models-eci-gap","The average covers open-weight models since January 2024 that fit on a 48GB laptop.",1],
-[0,"AI","December","Mistral","Mistral sets up a fundamental research team","https://mistral.ai/news/mistral-discovery/","About 12 people will work on basic science and physical simulation.",1],
-[0,"Developer","December","Anthropic","OSS Scanner has sent 85,077 vulnerability reports","https://www.anthropic.com/research/oss-scanner-dec-2026","It covers 594 open-source projects. Maintainers have patched 21,337 issues so far.",1],
-[0,"Security","December","The Wall Street Journal","CISA submits final cyber incident reporting rules","https://www.wsj.com/pro/cybersecurity/delayed-cyber-rules-leave-infrastructure-operators-on-standby-c4016732","The draft for critical infrastructure operators went in during October after years of delay.",1],
-[1,"Security","23 Dec","The Hacker News","Redis says stolen credentials were used after its breach","https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html","The credentials came from its development systems. Redis has restricted access while attempts continue."],
-[1,"Industry","21 Dec","ABC News","Congress clears AI chip export controls","https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252","The House and Senate both passed the package unanimously. President Trump has voiced reservations and has not said he will sign it."],
-[1,"Security","22 Dec","CSO","W3C breached through its own HTML checker","https://www.csoonline.com/article/4264889/w3cs-html-checker-checked-hackers-into-its-internal-network.html","An attacker used a critical flaw to enter the internal network on 19 and 20 December. Account passwords have been reset."],
-[1,"Security","16 Dec","The Hacker News","Cisco firewall flaw rated 10.0 is under attack","https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html","CVE-2026-131524 lets an attacker with no login run code as root on ASA and FTD devices."],
-[0,"Security","23 Dec","The Hacker News","DNSSEC flaw let attackers pass off forged answers","https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html","BIND, Knot Resolver and PowerDNS Recursor were affected. Fixes shipped in July."],
-[0,"Security","23 Dec","The Hacker News","WhatsApp starts rolling out post-quantum encryption","https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html","A hybrid scheme now protects one-on-one chats on mobile and web."],
-[0,"Developer","23 Dec","The Hacker News","Linux project publishes 548 CVEs in one day","https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html","The spike comes from how the project assigns CVEs, not a record number of bugs."],
-[0,"Industry","22 Dec","TechCrunch","SpaceX recovers Starship and its booster together","https://techcrunch.com/2026/12/22/spacex-recovered-starship-and-its-booster-together-for-the-first-time/","It is the first time both stages have been recovered on one flight."],
-[0,"Developer","22 Dec","The Hacker News","Malicious PyMilvus release targets AI developers","https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html","Version 3.0.6 carried a credential stealer and was pulled from PyPI. Version 3.0.5 is safe."],
-[0,"Security","22 Dec","The Hacker News","Apple patches an iPhone zero-day","https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html","CVE-2026-145459 may have been used in targeted attacks."],
-[0,"AI","22 Dec","TechCrunch","Cognition brings Devin to iPhone and iPad","https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/","The AI coding agent now has a mobile app."],
-[0,"Industry","22 Dec","TechCrunch","FTC sues Roblox over child safety claims","https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety/","The regulator alleges the company deceived parents."],
-[0,"AI","21 Dec","TechCrunch","Anthropic releases Opus 5.6 and Sonnet 5.6","https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/","Prices are unchanged from the previous versions."],
-[0,"AI","21 Dec","TechCrunch","OpenAI seeks partners for unreleased GPT-Ada","https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/","Selected companies get early access through a programme called Voyager."],
-[0,"AI","21 Dec","TechCrunch","Microsoft CEO criticises AI labs over cybersecurity","https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/","Satya Nadella says they created a crisis and are now selling the fix."],
-[0,"Developer","21 Dec","JFrog","About 9,100 fake agent skills spread an infostealer","https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/","The campaign flooded skills.sh and aimed at Windows browser data and wallets."],
-[0,"Developer","21 Dec","GitHub","Git 2.98 is out","https://blog.github.com/open-source/git/highlights-from-git-2-98/","It has work from 161 contributors and adds a transfer connectivity check option."]
-].map(([hot,topic,date,src,title,url,gist,tm])=>({hot,topic,date,src:src+(tm?" via Techmeme":""),title,url,gist})).sort((a,b)=>(parseInt(b.date)||0)-(parseInt(a.date)||0));
+// News is generated: see assets/js/news.js and tools/refresh-news.mjs.
